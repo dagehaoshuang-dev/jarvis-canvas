@@ -124,7 +124,7 @@ export default function App() {
     <div className="app">
       <StatusBar status={aiStatus} />
       <div className="canvas-container">
-        <Tldraw onMount={handleMount} />
+        <Tldraw persistenceKey="jarvis-canvas" onMount={handleMount} />
       </div>
       {aiButtonPos && !showCommand && aiStatus === 'idle' && (
         <AiButton position={aiButtonPos} onClick={openCommandForSelection} />
@@ -132,7 +132,7 @@ export default function App() {
       {showCommand && (
         <CommandBar
           position={commandPosition}
-          hasSelection={selectedShapeIds.length > 0}
+          selectionCount={selectedShapeIds.length}
           onSubmit={handleCommand}
           onClose={() => { setShowCommand(false); setAiButtonPos(null) }}
         />

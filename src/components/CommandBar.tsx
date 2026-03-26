@@ -2,12 +2,12 @@ import { useState, useRef, useEffect } from 'react'
 
 interface CommandBarProps {
   position: { x: number; y: number }
-  hasSelection: boolean
+  selectionCount: number
   onSubmit: (command: string) => void
   onClose: () => void
 }
 
-export function CommandBar({ position, hasSelection, onSubmit, onClose }: CommandBarProps) {
+export function CommandBar({ position, selectionCount, onSubmit, onClose }: CommandBarProps) {
   const [value, setValue] = useState('')
   const inputRef = useRef<HTMLInputElement>(null)
 
@@ -42,14 +42,20 @@ export function CommandBar({ position, hasSelection, onSubmit, onClose }: Comman
       <div className="command-bar" style={style}>
         <form onSubmit={handleSubmit}>
           <div className="command-icon">
-            {hasSelection ? '✏️' : '✨'}
+            {selectionCount > 0 ? '✏️' : '✨'}
           </div>
           <input
             ref={inputRef}
             type="text"
             value={value}
             onChange={(e) => setValue(e.target.value)}
-            placeholder={hasSelection ? '对选中内容说点什么...' : '在这里生成什么...'}
+            placeholder={
+              selectionCount > 1
+                ? `对选中的 ${selectionCount} 个内容说点什么...`
+                : selectionCount === 1
+                ? '对选中内容说点什么...'
+                : '在这里生成什么...'
+            }
             className="command-input"
           />
           <button type="submit" className="command-submit" disabled={!value.trim()}>
