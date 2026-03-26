@@ -40,19 +40,20 @@ export default function App() {
     // Double-click on empty canvas to create new content
     editor.on('event', (event) => {
       if (event.name === 'double_click' && event.target === 'canvas') {
+        // tldraw creates a text shape on double-click, undo it
         setTimeout(() => {
-          const selectedIds = editor.getSelectedShapeIds()
-          if (selectedIds.length === 0) {
-            const { currentScreenPoint } = editor.inputs
-            const viewportCenter = editor.getViewportScreenCenter()
-            setSelectedShapeIds([])
-            setCommandPosition({
-              x: currentScreenPoint.x || viewportCenter.x,
-              y: currentScreenPoint.y || viewportCenter.y,
-            })
-            setAiButtonPos(null)
-            setShowCommand(true)
-          }
+          editor.undo()
+          editor.selectNone()
+
+          const { currentScreenPoint } = editor.inputs
+          const viewportCenter = editor.getViewportScreenCenter()
+          setSelectedShapeIds([])
+          setCommandPosition({
+            x: currentScreenPoint.x || viewportCenter.x,
+            y: currentScreenPoint.y || viewportCenter.y,
+          })
+          setAiButtonPos(null)
+          setShowCommand(true)
         }, 50)
       }
     })
